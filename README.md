@@ -88,9 +88,9 @@ your team through the repo.
 
 ## Tested
 
-Every reference implementation except GDScript was built and run against the same 31
-vector cases plus 400 random segments checked against an independent exact-rational
-definition:
+Every reference implementation was built and run against the same 31 vector cases plus
+400 random segments checked against an independent exact-rational definition (GDScript
+also runs the 5 supercover cases):
 
 ```text
 $ python3 tools/check_all.py
@@ -103,15 +103,17 @@ PASS csharp: 431 cases
 PASS cpp: 431 cases
 PASS rust: 431 cases
 PASS go: 431 cases
+PASS gdscript: 436 cases
 ```
 
-The GDScript version passes Godot's own parser and linter (gdtoolkit), and a mechanical
-translation of the shipped file matched all 46 vector checks, but it hasn't been run in
-Godot yet. The harness runs it automatically when a Godot 4 binary is on `PATH` (or set
-`GODOT=/path/to/godot`): it adds a `PASS gdscript: 436 cases` line, including supercover.
+GDScript was run in Godot 4.8 (headless). For GDScript the harness needs a Godot 4
+binary on `PATH` as `godot` or `godot4`, or set `GODOT=/path/to/godot`. Godot may print a
+harmless "Could not load global script cache" line, because the test project has never
+been opened in the editor.
 
-Godot users on 4.4 or later also have the built-in `Geometry2D.bresenham_line()`, which
-uses the same tie rule; the script adds early exit, line of sight and supercover.
+Godot 4.4 and later also have the built-in `Geometry2D.bresenham_line()`. In Godot 4.8 it
+returned exactly the same cells as `bresenham.gd` on all 30,625 segments tried, so the two
+can be mixed. The script adds early exit, line of sight, supercover and Godot 4.0 to 4.3.
 
 To run it yourself you need the toolchains you want to test (`python3`, `node`, `tsc`,
 `javac`, `dotnet` 8, `g++`, `cargo`, `go`, `godot` 4); missing ones are skipped. Pass language names
