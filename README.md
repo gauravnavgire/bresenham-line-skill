@@ -5,12 +5,12 @@ implements **Bresenham's line algorithm** correctly in whatever language you ask
 
 Ask your agent things like:
 
-- "Add Bresenham line of sight to my tile map in Godot / Unity / Rust."
+- "Add Bresenham line of sight to my Godot tile map." (or Unity, Rust, anything else)
 - "Draw a line between two tiles in my pixel editor, TypeScript please."
 - "Check whether the guard at (1,7) can see the player at (8,2)."
 
-The agent gets one exact definition of the line, reference code in **Python, JavaScript,
-TypeScript, Java, C#, C++, Rust and Go**, and a set of expected outputs, so the code it
+The agent gets one exact definition of the line, reference code in **Python, JavaScript, TypeScript, Java, C#, C++, Rust, Go and GDScript
+(Godot 4)**, and a set of expected outputs, so the code it
 writes is integer-only, handles all eight octants, includes both endpoints and passes the
 same tests everywhere.
 
@@ -28,8 +28,8 @@ plugins/bresenham-line/
     SKILL.md                           the skill: contract, algorithm, workflow, tests
     references/variants.md             line of sight, first hit, supercover, symmetry, FOV
     references/testing.md              how to load the vectors, property checks
-    references/porting.md              notes per language family (C, Kotlin, Godot, shaders...)
-    implementations/<language>/        tested reference code, one folder per language
+    references/porting.md              notes per language family (Godot, C, Kotlin, shaders...)
+    implementations/<language>/        reference code, one folder per language
     tests/vectors.json                 22 lines, 9 line of sight and 5 supercover cases
 tools/check_all.py                     builds and tests every implementation
 tools/make_vectors.py                  regenerates tests/vectors.json
@@ -88,8 +88,9 @@ your team through the repo.
 
 ## Tested
 
-Every reference implementation was built and run against the same 31 vector cases plus
-400 random segments checked against an independent exact-rational definition:
+Every reference implementation except GDScript was built and run against the same 31
+vector cases plus 400 random segments checked against an independent exact-rational
+definition:
 
 ```text
 $ python3 tools/check_all.py
@@ -104,8 +105,16 @@ PASS rust: 431 cases
 PASS go: 431 cases
 ```
 
+The GDScript version passes Godot's own parser and linter (gdtoolkit), and a mechanical
+translation of the shipped file matched all 46 vector checks, but it hasn't been run in
+Godot yet. The harness runs it automatically when a Godot 4 binary is on `PATH` (or set
+`GODOT=/path/to/godot`): it adds a `PASS gdscript: 436 cases` line, including supercover.
+
+Godot users on 4.4 or later also have the built-in `Geometry2D.bresenham_line()`, which
+uses the same tie rule; the script adds early exit, line of sight and supercover.
+
 To run it yourself you need the toolchains you want to test (`python3`, `node`, `tsc`,
-`javac`, `dotnet` 8, `g++`, `cargo`, `go`); missing ones are skipped. Pass language names
+`javac`, `dotnet` 8, `g++`, `cargo`, `go`, `godot` 4); missing ones are skipped. Pass language names
 to test only some: `python3 tools/check_all.py rust go`.
 
 ## Contributing

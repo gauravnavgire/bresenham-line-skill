@@ -10,9 +10,17 @@
     {
       "name": "bresenham-line",
       "source": "./plugins/bresenham-line",
-      "description": "Implement Bresenham's line algorithm in any language: all octants, integer-only, tile-map line of sight, supercover, tested reference code in 8 languages.",
+      "description": "Implement Bresenham's line algorithm in any language: all octants, integer-only, tile-map line of sight, supercover, reference code in 9 languages including GDScript for Godot.",
       "category": "development",
-      "tags": ["algorithms", "game-dev", "graphics", "line-of-sight", "grid", "bresenham"]
+      "tags": [
+        "algorithms",
+        "game-dev",
+        "graphics",
+        "line-of-sight",
+        "grid",
+        "bresenham",
+        "godot"
+      ]
     }
   ]
 }

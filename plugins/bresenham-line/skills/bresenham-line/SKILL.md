@@ -10,7 +10,7 @@ Bresenham (1965) picks the grid cells that best approximate a straight line betw
 cells, using only integer addition, subtraction and comparison. Games use it for line of
 sight on tile maps, projectile paths, tile selection and drawing lines in pixel art.
 
-This skill gives you one exact definition, a reference implementation in eight languages,
+This skill gives you one exact definition, a reference implementation in nine languages,
 and expected outputs, so the code you write for the user is correct the first time and
 its results match everyone else's.
 
@@ -21,7 +21,7 @@ its results match everyone else's.
    project stores points, and its test framework. The algorithm does not care which way y
    grows, so never flip signs for a y-down grid.
 2. **Start from the reference** in `implementations/<language>/` when one exists
-   (python, javascript, typescript, java, csharp, cpp, rust, go). Adapt names, types and
+   (python, javascript, typescript, java, csharp, cpp, rust, go, gdscript). Adapt names, types and
    point representation to the project's style. For any other language, port the
    canonical algorithm below line for line.
 3. **Keep the contract** in the next section exactly, unless the user asks for something
@@ -102,7 +102,8 @@ For `(0,0)→(8,3)` the decision values D before each step are `-2, 4, -6, 0, 6,
   a float `sign()` call.
 - **Iteration style.** Prefer the language's lazy form so callers can stop early without
   allocating: a generator (Python, JS/TS), an iterator struct (Rust), `IEnumerable`
-  with `yield return` (C#), or a visitor callback (C++, Go, Java, C). Offer a list helper too.
+  with `yield return` (C#), or a visitor callback (C++, Go, Java, C, a `Callable` in GDScript).
+  Offer a list helper too.
 - **Points.** Use whatever the project already uses: tuples, `[x, y]`, a record or
   struct. Do not invent a new vector class if one exists.
 - **Grid bounds.** The algorithm never checks bounds. Clamp or test inside the caller
@@ -125,6 +126,11 @@ For `(0,0)→(8,3)` the decision values D before each step are `-2, 4, -6, 0, 6,
 - **AI grid checks:** "can I shoot from here", "is the straight path clear", smoothing
   A* paths by skipping waypoints that have clear lines between them.
 
+**Godot:** use `implementations/gdscript/bresenham.gd` (Godot 4, `Vector2i`). Godot 4.4 and
+later also has `Geometry2D.bresenham_line(from, to)`, which follows the same tie rule and
+returns the same cells; the script adds early exit, line of sight, supercover and support
+for Godot 4.0 to 4.3.
+
 When a wall must never leak at diagonal corners (two walls touching only at a corner),
 use the supercover variant, not plain Bresenham.
 
@@ -141,8 +147,8 @@ has_line_of_sight = first_blocker(...) is none
 ```
 
 Reference versions of `first_blocker` and `has_line_of_sight` are in every
-implementation. Supercover is in `implementations/python/bresenham.py` only; port it from
-there or from the pseudocode in `references/variants.md`.
+implementation. Supercover is in the Python and GDScript references only; port it from there
+or from the pseudocode in `references/variants.md`.
 
 ## Test checklist
 

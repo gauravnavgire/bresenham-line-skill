@@ -15,6 +15,7 @@ from fractions import Fraction
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "plugins", "bresenham-line", "skills", "bresenham-line")
 IMPL = os.path.join(SKILL, "implementations")
+GODOT = os.environ.get("GODOT") or shutil.which("godot") or shutil.which("godot4")
 
 
 def spec_line(x0, y0, x1, y1):
@@ -61,6 +62,11 @@ def languages(build):
         "go": (need("go"),
                [["sh", "-c", f'cd "{d("go")}" && go vet ./... && go build -o "{os.path.join(build, "go-cli")}" ./cmd/cli']],
                [os.path.join(build, "go-cli")]),
+        # Godot 4 reads the commands from a file and prefixes each result with "> ";
+        # it also runs the supercover cases. Set GODOT to the binary if it isn't on PATH.
+        "gdscript": (bool(GODOT), [],
+                     [GODOT or "godot", "--headless", "--path", d("gdscript"), "--script", d("gdscript", "cli.gd"),
+                      "--", os.path.join(build, "commands.txt")]),
     }
 
 
@@ -81,6 +87,8 @@ def main():
         cmds.append("line %d %d %d %d" % a)
         expect.append(" ".join(f"{x},{y}" for x, y in spec_line(*a)))
     stdin = "\n".join(cmds) + "\n"
+    cover_cmds = ["cover %d %d %d %d" % (*c["from"], *c["to"]) for c in vectors["supercover"]]
+    cover_expect = [" ".join(f"{x},{y}" for x, y in c["points"]) for c in vectors["supercover"]]
 
     only = set(sys.argv[1:])
     failed, skipped = [], []
@@ -102,22 +110,31 @@ def main():
                 skipped.append(name)
                 print(f"SKIP {name}: toolchain not found")
                 continue
+            file_input = name == "gdscript"
+            these_cmds = cmds + cover_cmds if file_input else cmds
+            these_expect = expect + cover_expect if file_input else expect
             try:
                 for step in steps:
                     subprocess.run(step, check=True, capture_output=True, text=True)
-                res = subprocess.run(run, input=stdin, capture_output=True, text=True, check=True)
+                if file_input:
+                    with open(os.path.join(build, "commands.txt"), "w") as f:
+                        f.write("\n".join(these_cmds) + "\n")
+                res = subprocess.run(run, input=None if file_input else stdin,
+                                     capture_output=True, text=True, check=True, timeout=300)
             except subprocess.CalledProcessError as e:
                 failed.append(name)
                 print(f"FAIL {name}: {' '.join(e.cmd)}\n{(e.stdout or '')[-2000:]}{(e.stderr or '')[-2000:]}")
                 continue
             got = res.stdout.split("\n")
-            bad = [i for i, want in enumerate(expect) if i >= len(got) or got[i].strip() != want]
+            if file_input:  # drop the engine banner, keep only "> " result lines
+                got = [g[2:] for g in got if g.startswith("> ")]
+            bad = [i for i, want in enumerate(these_expect) if i >= len(got) or got[i].strip() != want]
             if bad:
                 failed.append(name)
                 for i in bad[:3]:
-                    print(f"FAIL {name}: {cmds[i]}\n  want {expect[i]}\n  got  {got[i] if i < len(got) else '<nothing>'}")
+                    print(f"FAIL {name}: {these_cmds[i]}\n  want {these_expect[i]}\n  got  {got[i] if i < len(got) else '<nothing>'}")
             else:
-                print(f"PASS {name}: {len(expect)} cases")
+                print(f"PASS {name}: {len(these_expect)} cases")
     print(f"\n{len(failed)} failed, {len(skipped)} skipped")
     sys.exit(1 if failed else 0)
 

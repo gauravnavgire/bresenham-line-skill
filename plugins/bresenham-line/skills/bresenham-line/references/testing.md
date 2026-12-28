@@ -36,7 +36,8 @@ def test_los(c):
 The same shape works with JUnit `@ParameterizedTest` + `@MethodSource`, xUnit
 `[Theory]` + `[MemberData]`, Jest/Vitest `test.each`, Go table tests, Rust tests that
 read the file with `include_str!` and `serde_json` (or inline arrays when the project
-has no serde), and Catch2 or GoogleTest in C++.
+has no serde), Catch2 or GoogleTest in C++, and GUT or gdUnit4 in Godot (or a
+`SceneTree` script run with `godot --headless --script`, like `implementations/gdscript/cli.gd`).
 
 ## Property checks
 
@@ -58,4 +59,4 @@ instead of `>`/`<`).
 The repository that ships this skill has `tools/check_all.py`, which builds each
 reference implementation, feeds it the vectors plus 400 random segments through a small
 stdin driver (`cli.*` in each folder), and compares the output with an independent
-definition. It is for maintaining the skill; user projects do not need it.
+definition. GDScript needs a Godot 4 binary on `PATH` (or in `GODOT`). It is for maintaining the skill; user projects do not need it.

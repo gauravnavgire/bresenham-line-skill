@@ -1,0 +1,8 @@
+; Minimal Godot 4 project so the reference script can be opened in the editor
+; or run headless: godot --headless --path . --script cli.gd -- commands.txt
+config_version=5
+
+[application]
+
+config/name="Bresenham line reference"
+config/features=PackedStringArray("4.0")

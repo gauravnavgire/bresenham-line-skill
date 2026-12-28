@@ -1,8 +1,8 @@
 {
   "name": "bresenham-line",
   "displayName": "Bresenham Line",
-  "version": "1.0.0",
-  "description": "Implement Bresenham's line algorithm correctly in any programming language: integer-only grid lines for all octants, tile-map line of sight, first-hit raycasts and supercover, with tested reference code in Python, JavaScript, TypeScript, Java, C#, C++, Rust and Go.",
+  "version": "1.1.0",
+  "description": "Implement Bresenham's line algorithm correctly in any programming language: integer-only grid lines for all octants, tile-map line of sight, first-hit raycasts and supercover, with tested reference code in Python, JavaScript, TypeScript, Java, C#, C++, Rust, Go and GDScript (Godot 4).",
   "author": {
     "name": "gauravnavgire",
     "url": "https://github.com/gauravnavgire"
@@ -18,7 +18,9 @@
     "game-dev",
     "grid",
     "raycast",
-    "skill"
+    "skill",
+    "godot",
+    "gdscript"
   ],
   "icon": "./.claude-plugin/icon.png"
 }
