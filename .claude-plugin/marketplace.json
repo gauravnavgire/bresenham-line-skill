@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "bresenham-line-skill",
+  "description": "A coding-agent skill for implementing Bresenham's line algorithm correctly in any programming language.",
+  "owner": {
+    "name": "gauravnavgire",
+    "url": "https://github.com/gauravnavgire"
+  },
+  "plugins": [
+    {
+      "name": "bresenham-line",
+      "source": "./plugins/bresenham-line",
+      "description": "Implement Bresenham's line algorithm in any language: all octants, integer-only, tile-map line of sight, supercover, tested reference code in 8 languages.",
+      "category": "development",
+      "tags": ["algorithms", "game-dev", "graphics", "line-of-sight", "grid", "bresenham"]
+    }
+  ]
+}

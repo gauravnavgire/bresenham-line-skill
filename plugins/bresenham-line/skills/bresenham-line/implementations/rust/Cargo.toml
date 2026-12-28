@@ -1,0 +1,13 @@
+[package]
+name = "bresenham"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Reference Bresenham line implementation for the bresenham-line skill"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "cli"
+path = "src/main.rs"
